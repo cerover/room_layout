@@ -1,5 +1,3 @@
-//go:build !wasm
-
 // Package stories trae las historias de usuario del mapa de ocupación (H-ROOM-<NN>) y lo que las historias de otros
 // dominios necesitan de él, hecho por su propia pantalla, como lo haría el administrador. Corre con webtyp.com/apptest.
 package stories
@@ -107,6 +105,16 @@ var clsStep = stepindicator.NameStepIndicator.Class(stepindicator.PartStep)
 //
 // Ejemplo: stories.GiveRoomWithThisPC(admin, "Dra. Ana Rojas")
 func GiveRoomWithThisPC(admin *apptest.Session, occupantName string) {
+	PrepareRoomWithThisPC(admin)
+	openOccupantList(admin)
+	admin.Find(selectsearch.ClsSsOption).WithText(occupantName).Click()
+	admin.FindButton(ui.ButtonRoom(firstRoom)).Click()
+	admin.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.15, Y: 0.05}, apptest.Point{X: 0.15, Y: 0.45})
+	admin.ExpectPageText(occupantName)
+}
+
+// PrepareRoomWithThisPC configura el mapa: un piso, un box y un PC enlazado a este equipo; deja la pantalla en «Operación».
+func PrepareRoomWithThisPC(admin *apptest.Session) {
 	admin.OpenScreen(ui.OccupancyID)
 	admin.FindButton(ui.ButtonConfigureMap).Click()
 
@@ -129,9 +137,30 @@ func GiveRoomWithThisPC(admin *apptest.Session, occupantName string) {
 
 	// Operación: el profesional, su box y arrastrar una franja en weekgrid (única forma, D22).
 	admin.FindButton(ui.ButtonBackToSummary).Click() // «Operación»: el pie de «Configurar mapa» vuelve a ella
-	admin.Find(selectsearch.ClsSsHeader).Click() // el encabezado abre la lista (el toggle es una casilla oculta)
+}
+
+// AssignRoomShift da a occupantName una franja en el primer box, desde «Ocupación».
+func AssignRoomShift(admin *apptest.Session, occupantName string) {
+	admin.OpenScreen(ui.OccupancyID)
+	openOccupantList(admin)
 	admin.Find(selectsearch.ClsSsOption).WithText(occupantName).Click()
 	admin.FindButton(ui.ButtonRoom(firstRoom)).Click()
 	admin.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.15, Y: 0.05}, apptest.Point{X: 0.15, Y: 0.45})
 	admin.ExpectPageText(occupantName)
 }
+
+// ExpectOccupantOffered y ExpectOccupantNotOffered abren la lista de ocupantes de «Ocupación» y comprueban si name está.
+func ExpectOccupantOffered(admin *apptest.Session, name string) {
+	admin.OpenScreen(ui.OccupancyID)
+	openOccupantList(admin)
+	admin.Find(selectsearch.ClsSsOption).WithText(name).ExpectVisible()
+}
+
+func ExpectOccupantNotOffered(admin *apptest.Session, name string) {
+	admin.OpenScreen(ui.OccupancyID)
+	openOccupantList(admin)
+	admin.Find(selectsearch.ClsSsOption).WithText(name).ExpectCount(0)
+}
+
+// openOccupantList abre la lista de ocupantes: el encabezado la abre (el toggle es una casilla oculta).
+func openOccupantList(admin *apptest.Session) { admin.Find(selectsearch.ClsSsHeader).Click() }
