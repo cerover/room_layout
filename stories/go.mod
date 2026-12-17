@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/veltylabs/room_layout => ../
 
 require (
-	github.com/veltylabs/room_layout v0.3.155
+	github.com/veltylabs/room_layout v0.3.156
 	webtyp.com/apptest v0.0.14
 	webtyp.com/components v0.8.99
 	webtyp.com/lang v0.1.25
@@ -25,11 +25,11 @@ require (
 	webtyp.com/await v0.1.2 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
-	webtyp.com/calendar v0.1.0 // indirect
+	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.18 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/crud v0.0.51 // indirect
+	webtyp.com/crud v0.0.52 // indirect
 	webtyp.com/css v0.4.42 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.66 // indirect
@@ -38,7 +38,7 @@ require (
 	webtyp.com/devbrowser v0.6.47 // indirect
 	webtyp.com/device v0.1.3 // indirect
 	webtyp.com/document v0.0.5 // indirect
-	webtyp.com/dom v0.13.41 // indirect
+	webtyp.com/dom v0.13.42 // indirect
 	webtyp.com/env v0.1.5 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.22 // indirect
@@ -50,31 +50,31 @@ require (
 	webtyp.com/font v0.0.7 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.36 // indirect
-	webtyp.com/icons v0.0.58 // indirect
+	webtyp.com/icons v0.0.59 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/input v0.2.18 // indirect
 	webtyp.com/js v0.1.12 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.11 // indirect
-	webtyp.com/layout v0.3.186 // indirect
+	webtyp.com/layout v0.3.187 // indirect
 	webtyp.com/mcp v0.3.45 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.35 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/orm v0.12.74 // indirect
+	webtyp.com/orm v0.12.75 // indirect
 	webtyp.com/postgres v0.4.56 // indirect
 	webtyp.com/pwa v0.2.59 // indirect
-	webtyp.com/router v0.5.26 // indirect
+	webtyp.com/router v0.5.27 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
-	webtyp.com/securityevent v0.0.10 // indirect
+	webtyp.com/securityevent v0.0.11 // indirect
 	webtyp.com/sitec v0.2.136 // indirect
 	webtyp.com/storage v0.2.14 // indirect
 	webtyp.com/svg v0.3.46 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/unixid v0.3.6 // indirect
-	webtyp.com/view v0.6.129 // indirect
+	webtyp.com/unixid v0.3.7 // indirect
+	webtyp.com/view v0.6.130 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
 	webtyp.com/widgetstyle v0.0.8 // indirect
 )
