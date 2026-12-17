@@ -133,10 +133,28 @@ func PrepareRoomWithThisPC(admin *apptest.Session) {
 	admin.Find(ui.ClsBoard).PointAt(apptest.Point{X: 0.2, Y: 0.2})
 	admin.Find(ui.ClsArtifact).ExpectVisible()                     // ya guardado y dibujado
 	admin.Find(ui.ClsBoard).PointAt(apptest.Point{X: 0.2, Y: 0.2}) // tocarlo lo elige
-	admin.ChooseOption(ui.FieldDeviceID, 1)                         // 0 es «Sin vincular»
+	admin.ChooseOption(ui.FieldDeviceID, 1)                        // 0 es «Sin vincular»
 
 	// Operación: el profesional, su box y arrastrar una franja en weekgrid (única forma, D22).
 	admin.FindButton(ui.ButtonBackToSummary).Click() // «Operación»: el pie de «Configurar mapa» vuelve a ella
+}
+
+// OpenPCDeviceChoice abre «Configurar mapa» en «Equipamiento» y elige el PC que dejó PrepareRoomWithThisPC, para
+// que se vea su selector «Equipo de red» (los equipos activos de device_manager); devuelve el nombre de ese campo.
+func OpenPCDeviceChoice(admin *apptest.Session) (field string) {
+	admin.OpenScreen(ui.OccupancyID)
+	admin.FindButton(ui.ButtonConfigureMap).Click()
+	admin.Find(clsStep).Nth(stepEquipment).Click()
+	admin.Find(ui.ClsArtifact).ExpectVisible()
+	admin.Find(ui.ClsBoard).PointAt(apptest.Point{X: 0.2, Y: 0.2}) // tocar el PC lo elige
+	return ui.FieldDeviceID
+}
+
+// ClosePCDeviceChoice deja «Configurar mapa» y vuelve a «Operación», donde OpenPCDeviceChoice espera empezar: la
+// pantalla sigue montada al salir de ella y recuerda la etapa abierta.
+func ClosePCDeviceChoice(admin *apptest.Session) {
+	admin.FindButton(ui.ButtonBackToSummary).Click()
+	admin.FindButton(ui.ButtonConfigureMap).ExpectVisible()
 }
 
 // AssignRoomShift da a occupantName una franja en el primer box, desde «Ocupación».
