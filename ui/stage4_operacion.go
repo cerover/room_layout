@@ -406,7 +406,7 @@ func (s *Stage4Operacion) renderRoomDetailPanel(room *RoomData) *dom.Element {
 		DefaultDurationMin: 180,
 		BandButtonName:     ButtonEditShift,
 		DeleteButtonName:   ButtonRemoveShift,
-		MoveIcon:           svg.Icon(iconMove),
+		MoveIcon:           svg.Icon(IconMove),
 		OnChange: func(id string, day, startMin, endMin int) {
 			root.updateShift(id, rmCopy.ID, day, int64(startMin), int64(endMin), nil)
 		},

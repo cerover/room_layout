@@ -231,7 +231,7 @@ func (r *RootView) Badge() *countbadge.CountBadge {
 	if r.badge == nil {
 		r.badgeCount = dom.NewString("")
 		r.badgeVis = dom.NewBool(false)
-		r.badge = &countbadge.CountBadge{Count: r.badgeCount, Visible: r.badgeVis, Danger: true}
+		r.badge = &countbadge.CountBadge{Count: r.badgeCount, Visible: r.badgeVis, Level: countbadge.Fixed(countbadge.Error)}
 	}
 	return r.badge
 }

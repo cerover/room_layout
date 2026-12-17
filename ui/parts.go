@@ -109,9 +109,9 @@ var (
 )
 
 const (
-	iconMove  = "room_move"
-	iconEdit  = "room_edit"
-	iconMulti = "room_multi"
-	iconTrash = "room_trash"
+	IconMove  = "room_move"
+	IconEdit  = "room_edit"
+	IconMulti = "room_multi"
+	IconTrash = "room_trash"
 	iconInfo  = "room_info"
 )

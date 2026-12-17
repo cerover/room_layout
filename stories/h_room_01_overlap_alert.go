@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package stories
 
 import (
@@ -45,9 +43,9 @@ var OverlapAlertClearsWhenResolved = apptest.Story[Given]{
 		admin.OpenHome()
 		admin.OpenScreen(ui.OccupancyID)
 		clsAlertDot := targetlist.NameTargetList.Class(targetlist.PartAlertDot)
-		clsDangerBadge := countbadge.NameCountBadge.Class(countbadge.PartDanger)
+		clsErrorBadge := countbadge.NameCountBadge.Class(countbadge.PartError)
 		admin.Find(clsAlertDot).WithAttr(widget.Open.Key(), widget.Open.Value()).ExpectVisible()
-		admin.Find(clsDangerBadge).ExpectState(widget.Open)
+		admin.Find(clsErrorBadge).ExpectState(widget.Open)
 		admin.ExpectPageText(firstRoom)
 		admin.ExpectPageText("0 / 1")
 
@@ -57,6 +55,6 @@ var OverlapAlertClearsWhenResolved = apptest.Story[Given]{
 		admin.FindButton(ui.ButtonRemoveShift).Click()
 		admin.FindButton(ui.ButtonBackToSummary).Click()
 		admin.ExpectPageText(lang.Translate("No active alerts").String())
-		admin.Find(clsDangerBadge).WithAttr(widget.Open.Key(), widget.Open.Value()).ExpectCount(0)
+		admin.Find(clsErrorBadge).WithAttr(widget.Open.Key(), widget.Open.Value()).ExpectCount(0)
 	},
 }

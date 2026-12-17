@@ -72,7 +72,7 @@
 | [TestCell_StringParse](../tests/area_test.go) | Análisis y extracción de coordenadas de celda desde cadena. |
 | [TestRects_LShapeIsTwo](../tests/area_test.go) | Descomposición de forma en L en dos rectángulos disjuntos. |
 | [TestTenantIsolation](../tests/tenant_test.go) | Aislamiento estricto de repositorios de datos entre diferentes tenants. |
-| [TestDemo_Valid](../tests/demo_test.go) | Verificación de validez y ejecución de la demo del paquete seed. |
+| [TestDemo_EveryCaseOpens](../tests/demo_test.go) | Cada caso de la demo (`seed.Demo`) abre en el navegador y muestra sus pantallas |
 | [TestDeleteFloorInUse](../tests/floor_test.go) | Rechazo al intentar borrar un piso que aún tiene salas asignadas. |
 | [TestSaveShiftValidationAndOccupantSnapshot](../tests/shift_test.go) | Guardado de turno con captura de instantánea de datos del ocupante. |
 | [TestDependencyValidation](../tests/deps_test.go) | Validación de dependencias obligatorias en New (IDs, Categories, Occupants, TenantID, Zone). |

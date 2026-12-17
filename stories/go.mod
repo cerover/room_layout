@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/veltylabs/room_layout => ../
 
 require (
-	github.com/veltylabs/room_layout v0.3.153
+	github.com/veltylabs/room_layout v0.3.154
 	webtyp.com/apptest v0.0.14
 	webtyp.com/components v0.8.99
 	webtyp.com/lang v0.1.25
@@ -29,10 +29,10 @@ require (
 	webtyp.com/color v0.1.18 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/crud v0.0.49 // indirect
+	webtyp.com/crud v0.0.50 // indirect
 	webtyp.com/css v0.4.42 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
-	webtyp.com/ddl v0.0.65 // indirect
+	webtyp.com/ddl v0.0.66 // indirect
 	webtyp.com/definitioncheck v0.0.17 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
 	webtyp.com/devbrowser v0.6.47 // indirect
@@ -56,33 +56,25 @@ require (
 	webtyp.com/js v0.1.12 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.11 // indirect
-	webtyp.com/layout v0.3.184 // indirect
+	webtyp.com/layout v0.3.185 // indirect
 	webtyp.com/mcp v0.3.45 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.35 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/orm v0.12.72 // indirect
+	webtyp.com/orm v0.12.73 // indirect
 	webtyp.com/postgres v0.4.56 // indirect
 	webtyp.com/pwa v0.2.59 // indirect
 	webtyp.com/router v0.5.25 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.10 // indirect
 	webtyp.com/sitec v0.2.136 // indirect
-	webtyp.com/storage v0.2.9 // indirect
+	webtyp.com/storage v0.2.14 // indirect
 	webtyp.com/svg v0.3.46 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/unixid v0.3.6 // indirect
-	webtyp.com/view v0.6.127 // indirect
+	webtyp.com/view v0.6.128 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
 	webtyp.com/widgetstyle v0.0.8 // indirect
 )
-
-replace webtyp.com/storage => ../../../../webtyp/storage
-
-replace webtyp.com/changelog => ../../../../webtyp/changelog
-
-replace webtyp.com/view => ../../../../webtyp/view
-
-replace webtyp.com/layout => ../../../../webtyp/layout

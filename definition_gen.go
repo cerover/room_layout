@@ -4,7 +4,6 @@ package roomlayout
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/storage"
 	"webtyp.com/time"
@@ -96,23 +95,6 @@ var Floor_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOneFloor(qb *orm.QB, model *Floor) (*Floor, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllFloor(qb *orm.QB) (FloorList, error) {
-	var results FloorList
-	err := qb.ReadAll(
-		func() model.Model { return &Floor{} },
-		func(m model.Model) { results = append(results, m.(*Floor)) },
-	)
-	return results, err
-}
-
 type Room struct {
 	RoomType string
 	Cells string
@@ -197,23 +179,6 @@ var Room_ = struct {
 	Notes: "notes",
 	IsActive: "is_active",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOneRoom(qb *orm.QB, model *Room) (*Room, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRoom(qb *orm.QB) (RoomList, error) {
-	var results RoomList
-	err := qb.ReadAll(
-		func() model.Model { return &Room{} },
-		func(m model.Model) { results = append(results, m.(*Room)) },
-	)
-	return results, err
 }
 
 func (m *Room) SchemaExt() []model.FieldExt {
@@ -318,23 +283,6 @@ var RoomArtifact_ = struct {
 	Leased: "leased",
 }
 
-func ReadOneRoomArtifact(qb *orm.QB, model *RoomArtifact) (*RoomArtifact, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRoomArtifact(qb *orm.QB) (RoomArtifactList, error) {
-	var results RoomArtifactList
-	err := qb.ReadAll(
-		func() model.Model { return &RoomArtifact{} },
-		func(m model.Model) { results = append(results, m.(*RoomArtifact)) },
-	)
-	return results, err
-}
-
 type RoomCategory struct {
 	TenantId string
 	RoomId string
@@ -385,23 +333,6 @@ var RoomCategory_ = struct {
 	TenantId: "tenant_id",
 	RoomId: "room_id",
 	CategoryId: "category_id",
-}
-
-func ReadOneRoomCategory(qb *orm.QB, model *RoomCategory) (*RoomCategory, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRoomCategory(qb *orm.QB) (RoomCategoryList, error) {
-	var results RoomCategoryList
-	err := qb.ReadAll(
-		func() model.Model { return &RoomCategory{} },
-		func(m model.Model) { results = append(results, m.(*RoomCategory)) },
-	)
-	return results, err
 }
 
 func (m *RoomCategory) SchemaExt() []model.FieldExt {
@@ -511,23 +442,6 @@ var RoomShift_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOneRoomShift(qb *orm.QB, model *RoomShift) (*RoomShift, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRoomShift(qb *orm.QB) (RoomShiftList, error) {
-	var results RoomShiftList
-	err := qb.ReadAll(
-		func() model.Model { return &RoomShift{} },
-		func(m model.Model) { results = append(results, m.(*RoomShift)) },
-	)
-	return results, err
-}
-
 func (m *RoomShift) SchemaExt() []model.FieldExt {
 	return []model.FieldExt{
 		{Field: RoomShiftModel.Fields[2], Ref: "room_space", RefColumn: "id", OnDelete: ""},
@@ -589,23 +503,6 @@ var RoomShiftCancellation_ = struct {
 	ShiftId: "shift_id",
 	SpecificDate: "specific_date",
 	MovedToRoomId: "moved_to_room_id",
-}
-
-func ReadOneRoomShiftCancellation(qb *orm.QB, model *RoomShiftCancellation) (*RoomShiftCancellation, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRoomShiftCancellation(qb *orm.QB) (RoomShiftCancellationList, error) {
-	var results RoomShiftCancellationList
-	err := qb.ReadAll(
-		func() model.Model { return &RoomShiftCancellation{} },
-		func(m model.Model) { results = append(results, m.(*RoomShiftCancellation)) },
-	)
-	return results, err
 }
 
 func (m *RoomShiftCancellation) SchemaExt() []model.FieldExt {

@@ -25,8 +25,8 @@ const (
 // Ejemplo: Screens: []string{roomsui.OccupancyID}
 const OccupancyID = ID + ".occupancy"
 
-// iconMap es el ícono de la pantalla de ocupación (geometría en svg.go).
-const iconMap = ID + "_map"
+// IconMap es el ícono de la pantalla de ocupación (geometría en buildassets/svg.go).
+const IconMap = ID + "_map"
 
 // OccupantForm es el alta de un ocupante desde el mapa («+ Agregar profesional»). Este módulo no conoce al personal;
 // la app lo implementa con la pantalla del módulo dueño (staff_manager: staffui.NewProfessionalForm) y lo pasa en
@@ -67,7 +67,7 @@ func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	return []view.Screen{{
 		ID:            OccupancyID,
 		Label:         labelOccupancy,
-		Icon:          iconMap,
+		Icon:          IconMap,
 		Help:          descOccupancy,
 		Permission:    model.ResourceOf(&roomlayout.FloorModel),
 		PrimaryCard:   occupancy,

@@ -573,7 +573,7 @@ func (s *Stage2Espacios) boxContextBar(coords []string) *dom.Element {
 	actions := []floatbar.Action{
 		{
 			Label:  lang.Translate("Move").String(),
-			Icon:   svg.Icon(iconMove),
+			Icon:   svg.Icon(IconMove),
 			Active: s.Tool == toolMove,
 			OnClick: func() {
 				s.Tool = toolMove
@@ -582,7 +582,7 @@ func (s *Stage2Espacios) boxContextBar(coords []string) *dom.Element {
 		},
 		{
 			Label:  lang.Translate("Edit cells").String(),
-			Icon:   svg.Icon(iconEdit),
+			Icon:   svg.Icon(IconEdit),
 			Active: s.Tool == toolEdit,
 			OnClick: func() {
 				s.Tool = toolEdit
@@ -591,7 +591,7 @@ func (s *Stage2Espacios) boxContextBar(coords []string) *dom.Element {
 		},
 		{
 			Label:  lang.Translate("Select multiple").String(),
-			Icon:   svg.Icon(iconMulti),
+			Icon:   svg.Icon(IconMulti),
 			Active: s.Tool == toolMulti,
 			OnClick: func() {
 				s.Tool = toolMulti
@@ -603,7 +603,7 @@ func (s *Stage2Espacios) boxContextBar(coords []string) *dom.Element {
 		delID, delName := s.EditingID, s.DraftName
 		actions = append(actions, floatbar.Action{
 			Label: lang.Translate("Delete").String(),
-			Icon:  svg.Icon(iconTrash),
+			Icon:  svg.Icon(IconTrash),
 			OnClick: func() {
 				s.askDelete(RoomData{ID: delID, Name: delName})
 			},
