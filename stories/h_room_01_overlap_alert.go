@@ -30,7 +30,7 @@ var OverlapAlertClearsWhenResolved = apptest.Story[Given]{
 		admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.05, Y: 0.05}, apptest.Point{X: 0.6, Y: 0.5})
 		admin.FindButton(ui.ButtonModeSpaces).Click()
 		admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.1, Y: 0.1}, apptest.Point{X: 0.35, Y: 0.3})
-		admin.ExpectPageText("Spaces: 1")
+		admin.ExpectPageText(lang.Translate("Spaces").String() + ": 1")
 		admin.FindButton(ui.ButtonBackToSummary).Click()
 		assignMorningMonday(admin, doc1Name, firstRoom)
 

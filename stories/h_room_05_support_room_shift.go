@@ -3,6 +3,7 @@ package stories
 import (
 	"github.com/cerover/room_layout/ui"
 	"webtyp.com/apptest"
+	"webtyp.com/lang"
 )
 
 const (
@@ -32,7 +33,7 @@ var SupportRoomShiftWithoutSpecialty = apptest.Story[Given]{
 
 		admin.FindButton(ui.ButtonModeSpaces).Click()
 		admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.1, Y: 0.1}, apptest.Point{X: 0.35, Y: 0.3})
-		admin.ExpectPageText("Spaces: 1")
+		admin.ExpectPageText(lang.Translate("Spaces").String() + ": 1")
 		admin.FindButton(ui.ButtonRoomType(ui.RoomTypeStore)).Click()
 
 		admin.Find(clsStep).Nth(stepEquipment).Click()
@@ -45,7 +46,7 @@ var SupportRoomShiftWithoutSpecialty = apptest.Story[Given]{
 		// En Operación: el espacio de apoyo no suma bloques clínicos (Occupancy 0%) y permite asignar el turno
 		// arrastrando en weekgrid sin especialidad médica.
 		admin.FindButton(ui.ButtonBackToSummary).Click() // «Operación»: el pie de «Configurar mapa» vuelve a ella
-		admin.ExpectPageText("Occupancy 0%")
+		admin.ExpectPageText(lang.Translate("Occupancy").String() + " 0%")
 		AssignShift(admin, cashierName, firstRoom, monday)
 
 		// La administrativa entra con su RUT desde este PC: queda habilitado automáticamente por su turno en Caja.

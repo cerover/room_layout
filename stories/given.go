@@ -8,6 +8,7 @@ import (
 	"webtyp.com/components/drive/selectsearch"
 	"webtyp.com/components/drive/weekgrid"
 	"webtyp.com/components/stepindicator"
+	"webtyp.com/lang"
 )
 
 // Etapas del indicador de pasos de «Configurar mapa», en su orden (D23). «Operación» no es un paso: se vuelve a
@@ -68,9 +69,9 @@ func setupTwoDoctorsInTwoBoxes(admin *apptest.Session, g Given, doc1RUT, doc1Nam
 	// Cambiar a modo Espacios: Box 1 a la izquierda y Box 2 a la derecha.
 	admin.FindButton(ui.ButtonModeSpaces).Click()
 	admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.1, Y: 0.1}, apptest.Point{X: 0.35, Y: 0.3})
-	admin.ExpectPageText("Spaces: 1")
+	admin.ExpectPageText(lang.Translate("Spaces").String() + ": 1")
 	admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.5, Y: 0.1}, apptest.Point{X: 0.75, Y: 0.3})
-	admin.ExpectPageText("Spaces: 2")
+	admin.ExpectPageText(lang.Translate("Spaces").String() + ": 2")
 
 	// Equipamiento: un PC en Box 1 enlazado a este equipo.
 	admin.Find(clsStep).Nth(stepEquipment).Click()
@@ -116,7 +117,7 @@ func PrepareRoomWithThisPC(admin *apptest.Session) {
 	// Cambiar a modo Espacios: un box dentro de la superficie.
 	admin.FindButton(ui.ButtonModeSpaces).Click()
 	admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.1, Y: 0.1}, apptest.Point{X: 0.35, Y: 0.3})
-	admin.ExpectPageText("Spaces: 1")
+	admin.ExpectPageText(lang.Translate("Spaces").String() + ": 1")
 
 	// Equipamiento: un PC en el box, enlazado al equipo de red de este puesto.
 	admin.Find(clsStep).Nth(stepEquipment).Click()

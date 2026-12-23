@@ -29,9 +29,9 @@ var ResolveOverlapInDashboard = apptest.Story[Given]{
 		admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.05, Y: 0.05}, apptest.Point{X: 0.85, Y: 0.55})
 		admin.FindButton(ui.ButtonModeSpaces).Click()
 		admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.1, Y: 0.1}, apptest.Point{X: 0.35, Y: 0.3})
-		admin.ExpectPageText("Spaces: 1")
+		admin.ExpectPageText(lang.Translate("Spaces").String() + ": 1")
 		admin.Find(ui.ClsBoard).DragThrough(apptest.Point{X: 0.5, Y: 0.1}, apptest.Point{X: 0.75, Y: 0.3})
-		admin.ExpectPageText("Spaces: 2")
+		admin.ExpectPageText(lang.Translate("Spaces").String() + ": 2")
 		admin.FindButton(ui.ButtonBackToSummary).Click() // «Operación»: el pie de «Configurar mapa» vuelve a ella
 		assignMorningMonday(admin, doc1Name, firstRoom)
 
