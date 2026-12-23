@@ -1,7 +1,7 @@
 package ui
 
 import (
-	roomlayout "github.com/veltylabs/room_layout"
+	roomlayout "github.com/cerover/room_layout"
 	"webtyp.com/crud"
 	"webtyp.com/dom"
 	"webtyp.com/events"
@@ -28,26 +28,26 @@ const OccupancyID = ID + ".occupancy"
 // IconMap es el ícono de la pantalla de ocupación (geometría en buildassets/svg.go).
 const IconMap = ID + "_map"
 
-// OccupantForm es el alta de un ocupante desde el mapa («+ Agregar profesional»). Este módulo no conoce al personal;
-// la app lo implementa con la pantalla del módulo dueño (staff_manager: staffui.NewProfessionalForm) y lo pasa en
-// Steps. saved recibe el id y el nombre del ocupante guardado.
-type OccupantForm interface {
-	Render(saved func(id, name string)) *dom.Element
-}
-
-// Steps son las piezas de otros módulos que usa el mapa. NewOccupant puede faltar: sin él no se ofrece agregar
-// ocupantes desde el mapa.
+// Steps son las piezas de otros módulos que usa el mapa. OccupantModule es el módulo dueño de los ocupantes
+// (staff_manager): «+ Agregar profesional» abre su formulario oficial de alta (BrowserDeps.OpenForm), el mismo de su
+// pantalla, sin que este módulo lo importe. Vacío, o sin OpenForm, no se ofrece agregar ocupantes desde el mapa.
+//
+// Ejemplo: roomsui.Steps{OccupantModule: staffmanager.Definition.Name}
 type Steps struct {
-	NewOccupant OccupantForm
+	OccupantModule string
 }
 
 // Screens declara la única pantalla «Ocupación» del módulo; el modo «Configurar mapa» se abre dentro del mismo módulo
 // desde su FooterButton estándar.
 //
-// Ejemplo: roomsui.Screens(d, roomsui.Steps{NewOccupant: staffui.NewProfessionalForm(d)})
+// Ejemplo: roomsui.Screens(d, roomsui.Steps{OccupantModule: staffmanager.Definition.Name})
 func Screens(d view.BrowserDeps, steps Steps) []view.Screen {
 	occupancy := NewMap(d.Caller)
-	occupancy.newOccupant = steps.NewOccupant
+	if module, open := steps.OccupantModule, d.OpenForm; module != "" && open != nil {
+		occupancy.newOccupant = func(saved func(view.RecordResult), cancel func()) dom.Component {
+			return open(module, nil, saved, cancel)
+		}
+	}
 	focus := view.NewCardFocus()
 	focus.ShowPrimary()
 	occupancy.focus = focus

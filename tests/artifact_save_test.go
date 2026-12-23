@@ -3,8 +3,8 @@ package tests
 import (
 	"testing"
 
-	roomlayout "github.com/veltylabs/room_layout"
-	"github.com/veltylabs/room_layout/ui"
+	roomlayout "github.com/cerover/room_layout"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/crud"
 	"webtyp.com/msgtype"
 	"webtyp.com/view"

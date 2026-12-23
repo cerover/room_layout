@@ -44,9 +44,9 @@ type RootView struct {
 	stages         *layout.Deck // monta solo la etapa activa (layout.NewStepDeck)
 	ActiveFloor    int
 
-	verCount  int
-	VerSig    *dom.SignalString
-	notifier  view.Notifier    // los avisos de la plataforma: «Guardado» o el error al leer o guardar
+	verCount   int
+	VerSig     *dom.SignalString
+	notifier   view.Notifier          // los avisos de la plataforma: «Guardado» o el error al leer o guardar
 	focus      *view.CardFocus        // elige entre tarjeta principal (plantas) y secundaria (detalle/alertas) en móvil (D27)
 	asideHost  *dom.SignalNodes       // contenido montado en la tarjeta secundaria de platformd
 	footerHost *dom.SignalNodes       // botón estándar de volver/cancelar en el pie de la tarjeta secundaria (igual que crudview)
@@ -54,7 +54,7 @@ type RootView struct {
 	badgeVis   *dom.SignalBool        // visible cuando hay > 0 alertas activas
 	badge      *countbadge.CountBadge // burbuja estándar compartida con platformd (Ocupación + Gestión clínica)
 
-	newOccupant OccupantForm // alta de ocupantes desde el mapa (Steps.NewOccupant); nil = no se ofrece
+	newOccupant func(saved func(view.RecordResult), cancel func()) dom.Component // alta oficial del módulo dueño (Steps.OccupantModule); nil = no se ofrece
 
 	Cols int
 	Rows int

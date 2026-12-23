@@ -1,9 +1,9 @@
 package stories
 
 import (
-	"github.com/veltylabs/room_layout/ui"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/apptest"
-	"webtyp.com/components/weekgrid"
+	"webtyp.com/components/drive/weekgrid"
 )
 
 const (
@@ -31,7 +31,7 @@ var SelfServiceSeesOwnBoxesAndAdjustsShift = apptest.Story[Given]{
 
 		// Acomoda su propio turno arrastrando el martes en la mañana (en autogestión guarda directo sin popup).
 		doc.FindButton(ui.ButtonRoom(firstRoom)).Click()
-		doc.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.75, Y: 0.05}, apptest.Point{X: 0.75, Y: 0.45})
+		weekgrid.Drive(doc).Draw(2, 0.05, 0.45)
 		doc.ExpectPageText(doc1Name)
 	},
 }

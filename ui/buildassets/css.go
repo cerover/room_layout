@@ -1,7 +1,7 @@
 package buildassets
 
 import (
-	"github.com/veltylabs/room_layout/ui"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/css"
 	"webtyp.com/widget"
 	"webtyp.com/widgetstyle"

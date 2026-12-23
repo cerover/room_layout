@@ -3,11 +3,11 @@
 package stories
 
 import (
-	"github.com/veltylabs/room_layout/ui"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/apptest"
-	"webtyp.com/components/selectsearch"
+	"webtyp.com/components/drive/selectsearch"
+	"webtyp.com/components/drive/weekgrid"
 	"webtyp.com/components/stepindicator"
-	"webtyp.com/components/weekgrid"
 )
 
 // Etapas del indicador de pasos de «Configurar mapa», en su orden (D23). «Operación» no es un paso: se vuelve a
@@ -87,12 +87,7 @@ func setupTwoDoctorsInTwoBoxes(admin *apptest.Session, g Given, doc1RUT, doc1Nam
 }
 
 func assignMorningMonday(ses *apptest.Session, occupantName, roomName string) {
-	ses.Find(selectsearch.ClsSsHeader).Click()
-	ses.Find(selectsearch.ClsSsOption).WithText(occupantName).Click()
-	ses.FindButton(ui.ButtonRoom(roomName)).Click()
-	// Única forma de asignar (D22): arrastrar en la columna del lunes en weekgrid.
-	ses.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.15, Y: 0.05}, apptest.Point{X: 0.15, Y: 0.45})
-	ses.ExpectPageText(occupantName)
+	AssignShift(ses, occupantName, roomName, monday)
 }
 
 // clsStep es cada paso del indicador (Planta, Espacios, Equipamiento, Operación).
@@ -106,11 +101,7 @@ var clsStep = stepindicator.NameStepIndicator.Class(stepindicator.PartStep)
 // Ejemplo: stories.GiveRoomWithThisPC(admin, "Dra. Ana Rojas")
 func GiveRoomWithThisPC(admin *apptest.Session, occupantName string) {
 	PrepareRoomWithThisPC(admin)
-	openOccupantList(admin)
-	admin.Find(selectsearch.ClsSsOption).WithText(occupantName).Click()
-	admin.FindButton(ui.ButtonRoom(firstRoom)).Click()
-	admin.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.15, Y: 0.05}, apptest.Point{X: 0.15, Y: 0.45})
-	admin.ExpectPageText(occupantName)
+	AssignShift(admin, occupantName, firstRoom, monday)
 }
 
 // PrepareRoomWithThisPC configura el mapa: un piso, un box y un PC enlazado a este equipo; deja la pantalla en «Operación».
@@ -160,25 +151,31 @@ func ClosePCDeviceChoice(admin *apptest.Session) {
 // AssignRoomShift da a occupantName una franja en el primer box, desde «Ocupación».
 func AssignRoomShift(admin *apptest.Session, occupantName string) {
 	admin.OpenScreen(ui.OccupancyID)
-	openOccupantList(admin)
-	admin.Find(selectsearch.ClsSsOption).WithText(occupantName).Click()
-	admin.FindButton(ui.ButtonRoom(firstRoom)).Click()
-	admin.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.15, Y: 0.05}, apptest.Point{X: 0.15, Y: 0.45})
-	admin.ExpectPageText(occupantName)
+	AssignShift(admin, occupantName, firstRoom, monday)
 }
 
 // ExpectOccupantOffered y ExpectOccupantNotOffered abren la lista de ocupantes de «Ocupación» y comprueban si name está.
 func ExpectOccupantOffered(admin *apptest.Session, name string) {
 	admin.OpenScreen(ui.OccupancyID)
-	openOccupantList(admin)
-	admin.Find(selectsearch.ClsSsOption).WithText(name).ExpectVisible()
+	selectsearch.Only(admin).ExpectOption(name)
 }
 
 func ExpectOccupantNotOffered(admin *apptest.Session, name string) {
 	admin.OpenScreen(ui.OccupancyID)
-	openOccupantList(admin)
-	admin.Find(selectsearch.ClsSsOption).WithText(name).ExpectCount(0)
+	selectsearch.Only(admin).Open()
+	selectsearch.Only(admin).ExpectNoOption(name)
 }
 
-// openOccupantList abre la lista de ocupantes: el encabezado la abre (el toggle es una casilla oculta).
-func openOccupantList(admin *apptest.Session) { admin.Find(selectsearch.ClsSsHeader).Click() }
+// monday es el día de los turnos que arman las historias (0 = domingo … 6 = sábado).
+const monday = 1
+
+// AssignShift da a occupantName un turno en el box roomName la mañana de weekday, desde «Operación»: lo elige en la
+// lista de ocupantes, toca el box y arrastra la franja en la semana (única forma de asignar, D22).
+//
+// Ejemplo: stories.AssignShift(admin, "Dra. Ana Rojas", "Box 1", 1)
+func AssignShift(ses *apptest.Session, occupantName, roomName string, weekday int) {
+	selectsearch.Only(ses).Choose(occupantName)
+	ses.FindButton(ui.ButtonRoom(roomName)).Click()
+	weekgrid.Drive(ses).Draw(weekday, 0.05, 0.45)
+	ses.ExpectPageText(occupantName)
+}

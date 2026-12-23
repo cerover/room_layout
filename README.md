@@ -25,7 +25,7 @@ Crea el módulo sobre un almacén en memoria, guarda un piso y un espacio activo
 package main
 
 import (
-	roomlayout "github.com/veltylabs/room_layout"
+	roomlayout "github.com/cerover/room_layout"
 	"webtyp.com/fmt"
 	"webtyp.com/orm"
 	"webtyp.com/storage/mem"
@@ -69,7 +69,7 @@ func main() {
 Resultado esperado: `Salas activas: 1 Box 1`.
 
 ### Paso 2: Integración de pantalla en el navegador
-Registra `ui.Screens(d, ui.Steps{NewOccupant: …})` en la composición de tu app para montar la pantalla «Ocupación» (que abre en operación e incluye «Configurar mapa»). Ver ejemplo completo en [seed/demo.go](seed/demo.go).
+Registra `ui.Screens(d, ui.Steps{OccupantModule: staffmanager.Definition.Name})` en la composición de tu app para montar la pantalla «Ocupación» (que abre en operación e incluye «Configurar mapa»; «+ Agregar profesional» abre el formulario oficial del módulo dueño por `BrowserDeps.OpenForm`). Ver ejemplo completo en [seed/demo.go](seed/demo.go).
 
 ### Paso 3: Demo interactiva
 Desde la raíz del módulo:

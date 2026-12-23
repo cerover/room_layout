@@ -1,10 +1,10 @@
 package stories
 
 import (
-	"github.com/veltylabs/room_layout/ui"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/apptest"
 	"webtyp.com/components/countbadge"
-	"webtyp.com/components/targetlist"
+	"webtyp.com/components/drive/targetlist"
 	"webtyp.com/lang"
 	"webtyp.com/widget"
 )
@@ -42,9 +42,8 @@ var OverlapAlertClearsWhenResolved = apptest.Story[Given]{
 		// Al reabrir «Ocupación», el solape aparece con punto rojo en el listado estándar y con burbuja de conteo en el menú.
 		admin.OpenHome()
 		admin.OpenScreen(ui.OccupancyID)
-		clsAlertDot := targetlist.NameTargetList.Class(targetlist.PartAlertDot)
 		clsErrorBadge := countbadge.NameCountBadge.Class(countbadge.PartError)
-		admin.Find(clsAlertDot).WithAttr(widget.Open.Key(), widget.Open.Value()).ExpectVisible()
+		targetlist.Drive(admin).ExpectAlert()
 		admin.Find(clsErrorBadge).ExpectState(widget.Open)
 		admin.ExpectPageText(firstRoom)
 		admin.ExpectPageText("0 / 1")

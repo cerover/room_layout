@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	roomlayout "github.com/veltylabs/room_layout"
+	roomlayout "github.com/cerover/room_layout"
 )
 
 func TestEventPublishingOnMutations(t *testing.T) {

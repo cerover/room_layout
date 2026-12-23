@@ -3,7 +3,7 @@ package migrate_test
 import (
 	"testing"
 
-	"github.com/veltylabs/room_layout/migrate"
+	"github.com/cerover/room_layout/migrate"
 	"webtyp.com/ddl"
 )
 

@@ -1,7 +1,7 @@
 package seed
 
 import (
-	roomlayout "github.com/veltylabs/room_layout"
+	roomlayout "github.com/cerover/room_layout"
 	"webtyp.com/fmt"
 )
 

@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	roomlayout "github.com/veltylabs/room_layout"
+	roomlayout "github.com/cerover/room_layout"
 )
 
 // importEnv arma un espacio con la categoría cat1 y un turno de «Doctor A» los lunes 09:00–13:00.

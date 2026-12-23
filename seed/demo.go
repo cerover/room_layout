@@ -1,9 +1,9 @@
 package seed
 
 import (
-	roomlayout "github.com/veltylabs/room_layout"
-	"github.com/veltylabs/room_layout/migrate"
-	"github.com/veltylabs/room_layout/ui"
+	roomlayout "github.com/cerover/room_layout"
+	"github.com/cerover/room_layout/migrate"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/crud"
 	"webtyp.com/ddl"
 	"webtyp.com/fmt"

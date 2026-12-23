@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	"github.com/veltylabs/room_layout/ui/buildassets"
+	"github.com/cerover/room_layout/ui/buildassets"
 )
 
 // La hoja del mapa es válida: Stylesheet() entra en pánico ante una composición inválida.

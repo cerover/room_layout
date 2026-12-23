@@ -1,10 +1,8 @@
 package stories
 
 import (
-	"github.com/veltylabs/room_layout/ui"
+	"github.com/cerover/room_layout/ui"
 	"webtyp.com/apptest"
-	"webtyp.com/components/selectsearch"
-	"webtyp.com/components/weekgrid"
 )
 
 const (
@@ -48,11 +46,7 @@ var SupportRoomShiftWithoutSpecialty = apptest.Story[Given]{
 		// arrastrando en weekgrid sin especialidad médica.
 		admin.FindButton(ui.ButtonBackToSummary).Click() // «Operación»: el pie de «Configurar mapa» vuelve a ella
 		admin.ExpectPageText("Occupancy 0%")
-		admin.Find(selectsearch.ClsSsHeader).Click()
-		admin.Find(selectsearch.ClsSsOption).WithText(cashierName).Click()
-		admin.FindButton(ui.ButtonRoom(firstRoom)).Click()
-		admin.Find(weekgrid.ClsCanvas).DragThrough(apptest.Point{X: 0.15, Y: 0.05}, apptest.Point{X: 0.15, Y: 0.45})
-		admin.ExpectPageText(cashierName)
+		AssignShift(admin, cashierName, firstRoom, monday)
 
 		// La administrativa entra con su RUT desde este PC: queda habilitado automáticamente por su turno en Caja.
 		cashier := app.NewSession()

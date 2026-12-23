@@ -1,7 +1,7 @@
 package buildassets
 
 import (
-	"github.com/veltylabs/room_layout/ui"
+	"github.com/cerover/room_layout/ui"
 	cog "webtyp.com/icons/cog/buildassets"
 	"webtyp.com/svg"
 	"webtyp.com/svg/sprite"

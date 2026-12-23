@@ -39,7 +39,7 @@ Regla: skill `project-layout` («Sides: by folder and imports, never by tags»).
 2. Crear `ui/buildassets/svg.go` (`package buildassets`) con `func IconSvg() *sprite.Sprite` usando `ui.ID`, `ui.IconMap`, `ui.IconMove`, `ui.IconEdit`, `ui.IconMulti`, `ui.IconTrash` y `cog.Def()`.
 3. Crear `ui/buildassets/css.go` (`package buildassets`) con `func RenderCSS() *css.Stylesheet` llamando a `widgetstyle.For(&ui.RootView{})` y `ui.Part*`.
 4. Borrar `ui/svg.go` y `ui/css.go`.
-5. En `tests/ui_css_test.go`: quitar `//go:build !wasm`, importar `"github.com/veltylabs/room_layout/ui/buildassets"` en lugar de `ui`, y verificar `buildassets.RenderCSS() == nil`.
+5. En `tests/ui_css_test.go`: quitar `//go:build !wasm`, importar `"github.com/cerover/room_layout/ui/buildassets"` en lugar de `ui`, y verificar `buildassets.RenderCSS() == nil`.
 
 ## Verificación
 

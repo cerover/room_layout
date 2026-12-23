@@ -1,7 +1,7 @@
 package ui
 
 import (
-	roomlayout "github.com/veltylabs/room_layout"
+	roomlayout "github.com/cerover/room_layout"
 	"webtyp.com/components/modaldialog"
 	"webtyp.com/components/selectsearch"
 	"webtyp.com/components/targetlist"
@@ -14,6 +14,7 @@ import (
 	"webtyp.com/msgtype"
 	"webtyp.com/svg"
 	"webtyp.com/time"
+	"webtyp.com/view"
 	"webtyp.com/widget"
 )
 
@@ -28,7 +29,7 @@ type Stage4Operacion struct {
 	picker           *selectsearch.SelectSearch
 	pickerShown      bool
 	asideNodes       *dom.SignalNodes         // el panel lateral (rebuildAside)
-	addOccupant      *modaldialog.ModalDialog // «+ Agregar profesional»: el alta del módulo dueño (Steps.NewOccupant)
+	addOccupant      *modaldialog.ModalDialog // «+ Agregar profesional»: el alta oficial del módulo dueño (Steps.OccupantModule)
 	addOccupantNodes *dom.SignalNodes
 	assignModal      *modaldialog.ModalDialog // diálogo mínimo al soltar una franja en weekgrid (D22)
 	assignNodes      *dom.SignalNodes
@@ -769,8 +770,8 @@ func (s *Stage4Operacion) submitAssign() {
 	})
 }
 
-// addOccupantDialog es el diálogo de «+ Agregar profesional»: muestra el alta del módulo dueño y, al guardar, se
-// cierra y el mapa relee a los profesionales. Sin Steps.NewOccupant no hay diálogo.
+// addOccupantDialog es el diálogo de «+ Agregar profesional»: muestra el formulario oficial de alta del módulo dueño
+// y, con «Listo», se cierra y el mapa relee a los profesionales. Sin Steps.OccupantModule no hay diálogo.
 func (s *Stage4Operacion) addOccupantDialog() *dom.Element {
 	root := s.Root
 	if root.newOccupant == nil {
@@ -784,13 +785,17 @@ func (s *Stage4Operacion) addOccupantDialog() *dom.Element {
 	return html.Div().Child(s.addOccupant)
 }
 
-// openAddOccupant abre el alta con un formulario limpio.
+// openAddOccupant abre el alta con un formulario limpio; «Cancelar» solo cierra el diálogo.
 func (s *Stage4Operacion) openAddOccupant() {
 	root := s.Root
-	s.addOccupantNodes.Set([]*dom.Element{root.newOccupant.Render(func(id, name string) {
+	form := root.newOccupant(func(view.RecordResult) {
 		s.addOccupant.Close()
 		root.reload()
-	})})
+	}, func() { s.addOccupant.Close() })
+	if form == nil { // el módulo dueño no tiene pantalla de alta: OpenForm ya lo dejó en el registro
+		return
+	}
+	s.addOccupantNodes.Set([]*dom.Element{html.Div().Child(form)})
 	s.addOccupant.Open()
 }
 

@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	"github.com/veltylabs/room_layout/seed"
+	"github.com/cerover/room_layout/seed"
 )
 
 func TestSeedLoad(t *testing.T) {
