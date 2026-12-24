@@ -3,19 +3,19 @@ module github.com/cerover/room_layout
 go 1.27.4
 
 require (
-	webtyp.com/components v0.8.110
+	webtyp.com/components v0.8.111
 	webtyp.com/crud v0.0.65
 	webtyp.com/css v0.4.51
 	webtyp.com/ddl v0.0.69
 	webtyp.com/dom v0.13.48
 	webtyp.com/events v0.1.24
 	webtyp.com/fmt v1.0.6
-	webtyp.com/form v0.4.105
+	webtyp.com/form v0.4.106
 	webtyp.com/html v0.0.42
 	webtyp.com/icons v0.0.68
 	webtyp.com/input v0.2.24
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.213
+	webtyp.com/layout v0.3.214
 	webtyp.com/model v0.2.39
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/orm v0.12.87
