@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/cerover/room_layout => ../
 
 require (
-	github.com/cerover/room_layout v0.3.173
+	github.com/cerover/room_layout v0.3.174
 	webtyp.com/apptest v0.0.34
 	webtyp.com/components v0.8.109
 	webtyp.com/components/drive v0.8.109
@@ -57,7 +57,7 @@ require (
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.17 // indirect
-	webtyp.com/layout v0.3.208 // indirect
+	webtyp.com/layout v0.3.209 // indirect
 	webtyp.com/mcp v0.3.60 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.38 // indirect
