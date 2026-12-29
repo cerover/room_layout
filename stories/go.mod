@@ -6,7 +6,7 @@ replace github.com/cerover/room_layout => ../
 
 require (
 	github.com/cerover/room_layout v0.3.180
-	webtyp.com/apptest v0.0.38
+	webtyp.com/apptest v0.0.44
 	webtyp.com/components v0.9.0
 	webtyp.com/components/drive v0.8.109
 	webtyp.com/lang v0.1.30
@@ -35,8 +35,8 @@ require (
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.70 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
-	webtyp.com/deploy v0.2.127 // indirect
-	webtyp.com/devbrowser v0.6.58 // indirect
+	webtyp.com/deploy v0.2.128 // indirect
+	webtyp.com/devbrowser v0.6.61 // indirect
 	webtyp.com/device v0.1.7 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
@@ -58,19 +58,19 @@ require (
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.17 // indirect
 	webtyp.com/layout v0.4.1 // indirect
-	webtyp.com/mcp v0.3.60 // indirect
+	webtyp.com/mcp v0.3.62 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.3.0 // indirect
 	webtyp.com/modfind v0.0.12 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/orm v0.12.88 // indirect
-	webtyp.com/postgres v0.4.62 // indirect
+	webtyp.com/postgres v0.4.63 // indirect
 	webtyp.com/preferences v0.0.45 // indirect
 	webtyp.com/pwa v0.3.0 // indirect
 	webtyp.com/router v0.5.32 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.16 // indirect
-	webtyp.com/sitec v0.2.167 // indirect
+	webtyp.com/sitec v0.2.171 // indirect
 	webtyp.com/storage v0.2.18 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.10 // indirect
