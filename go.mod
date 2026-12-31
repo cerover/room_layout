@@ -30,13 +30,13 @@ require (
 )
 
 require (
-	webtyp.com/await v0.1.3 // indirect
+	webtyp.com/await v0.1.5 // indirect
 	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.27 // indirect
-	webtyp.com/context v0.0.23 // indirect
+	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
