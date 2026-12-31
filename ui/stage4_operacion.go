@@ -422,7 +422,7 @@ func (s *Stage4Operacion) renderRoomDetailPanel(room *RoomData) *dom.Element {
 				}
 			}
 		},
-		OnTap: func(b weekgrid.Band) {
+		OnEdit: func(b weekgrid.Band) {
 			for _, sh := range root.Shifts {
 				if sh.ID == b.ID {
 					s.openEditShiftDialog(sh)
